@@ -1,0 +1,39 @@
+@model IEnumerable<DormDrop.Models.OrderItem>
+
+@{
+    ViewData["Title"] = "Order Items";
+}
+
+<h1>All Order Items</h1>
+<p class="text-muted">To add items, open an order from the <a asp-controller="Orders" asp-action="Index">Orders</a> page and click "Add Item".</p>
+
+<table class="table table-striped align-middle">
+    <thead>
+        <tr>
+            <th>Order #</th>
+            <th>Customer</th>
+            <th>Product</th>
+            <th>Unit Price</th>
+            <th>Quantity</th>
+            <th>Subtotal</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td><a asp-controller="Orders" asp-action="Details" asp-route-id="@item.OrderId">#@item.OrderId</a></td>
+                <td>@item.Order?.Customer?.Name</td>
+                <td>@item.Product?.Name</td>
+                <td>₱@item.UnitPrice.ToString("N2")</td>
+                <td>@item.Quantity</td>
+                <td>₱@((item.UnitPrice * item.Quantity).ToString("N2"))</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.OrderItemId" class="btn btn-sm btn-outline-primary">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@item.OrderItemId" class="btn btn-sm btn-outline-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

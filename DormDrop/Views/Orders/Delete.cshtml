@@ -1,0 +1,43 @@
+@model DormDrop.Models.Order
+
+@{
+    ViewData["Title"] = "Delete Order";
+}
+
+<h1>Delete Order</h1>
+<h4 class="text-danger">Are you sure? This also deletes all items in this order.</h4>
+<hr />
+<dl class="row">
+    <dt class="col-sm-3">Order #</dt>
+    <dd class="col-sm-9">@Model.OrderId</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.CustomerId)</dt>
+    <dd class="col-sm-9">@Model.Customer?.Name</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.OrderDate)</dt>
+    <dd class="col-sm-9">@Model.OrderDate.ToString("MMM d, yyyy h:mm tt")</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.OrderStatus)</dt>
+    <dd class="col-sm-9">@Model.OrderStatus</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.DeliveryAddress)</dt>
+    <dd class="col-sm-9">@Model.DeliveryAddress</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.DeliverySchedule)</dt>
+    <dd class="col-sm-9">@Model.DeliverySchedule</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.PaymentMethod)</dt>
+    <dd class="col-sm-9">@Model.PaymentMethod</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.DeliveryFee)</dt>
+    <dd class="col-sm-9">₱@Model.DeliveryFee.ToString("N2")</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.TotalAmount)</dt>
+    <dd class="col-sm-9 fw-bold">₱@Model.TotalAmount.ToString("N2")</dd>
+</dl>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="OrderId" />
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+</form>

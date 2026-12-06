@@ -1,0 +1,43 @@
+@model IEnumerable<DormDrop.Models.Order>
+
+@{
+    ViewData["Title"] = "Orders";
+}
+
+<h1>Orders</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">+ New Order</a>
+</p>
+
+<table class="table table-striped align-middle">
+    <thead>
+        <tr>
+            <th>Order #</th>
+            <th>@Html.DisplayNameFor(m => m.OrderDate)</th>
+            <th>@Html.DisplayNameFor(m => m.CustomerId)</th>
+            <th>@Html.DisplayNameFor(m => m.OrderStatus)</th>
+            <th>@Html.DisplayNameFor(m => m.PaymentMethod)</th>
+            <th>@Html.DisplayNameFor(m => m.TotalAmount)</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.OrderId</td>
+                <td>@item.OrderDate.ToString("MMM d, yyyy h:mm tt")</td>
+                <td>@item.Customer?.Name</td>
+                <td><span class="badge bg-info text-dark">@item.OrderStatus</span></td>
+                <td>@item.PaymentMethod</td>
+                <td>₱@item.TotalAmount.ToString("N2")</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.OrderId" class="btn btn-sm btn-outline-secondary">Details / Items</a>
+                    <a asp-action="Edit" asp-route-id="@item.OrderId" class="btn btn-sm btn-outline-primary">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@item.OrderId" class="btn btn-sm btn-outline-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

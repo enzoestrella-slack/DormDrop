@@ -1,0 +1,25 @@
+@model DormDrop.Models.OrderItem
+
+@{
+    ViewData["Title"] = "Remove Item";
+}
+
+<h1>Remove Item</h1>
+<h4 class="text-danger">Remove this item from Order #@Model.OrderId?</h4>
+<hr />
+<dl class="row">
+    <dt class="col-sm-3">Product</dt>
+    <dd class="col-sm-9">@Model.Product?.Name</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.UnitPrice)</dt>
+    <dd class="col-sm-9">₱@Model.UnitPrice.ToString("N2")</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Quantity)</dt>
+    <dd class="col-sm-9">@Model.Quantity</dd>
+</dl>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="OrderItemId" />
+    <button type="submit" class="btn btn-danger">Remove</button>
+    <a asp-controller="Orders" asp-action="Details" asp-route-id="@Model.OrderId" class="btn btn-secondary">Back to Order</a>
+</form>
