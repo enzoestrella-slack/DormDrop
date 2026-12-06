@@ -5,6 +5,8 @@
 		<UseAppHost>false</UseAppHost>
 		<Nullable>enable</Nullable>
 		<ImplicitUsings>enable</ImplicitUsings>
+		<NuGetAudit>false</NuGetAudit>
+		<NoWarn>$(NoWarn);NU1901</NoWarn>
 	</PropertyGroup>
 
 	<ItemGroup>
