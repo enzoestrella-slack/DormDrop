@@ -1,0 +1,30 @@
+@model DormDrop.Models.Product
+
+@{
+    ViewData["Title"] = "Details Product";
+}
+
+<h1>Product Details</h1>
+
+<hr />
+<dl class="row">
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Name)</dt>
+    <dd class="col-sm-9">@Model.Name</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Price)</dt>
+    <dd class="col-sm-9">₱@Model.Price.ToString("N2")</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Stock)</dt>
+    <dd class="col-sm-9">@Model.Stock</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.CategoryId)</dt>
+    <dd class="col-sm-9">@Model.Category?.Name</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.ImagePath)</dt>
+    <dd class="col-sm-9">@Model.ImagePath</dd>
+</dl>
+
+<div>
+    <a asp-action="Edit" asp-route-id="@Model.ProductId" class="btn btn-primary">Edit</a>
+    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+</div>

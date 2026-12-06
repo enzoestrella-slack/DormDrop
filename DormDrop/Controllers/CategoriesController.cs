@@ -105,11 +105,18 @@ namespace DormDrop.Controllers
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             var category = await _context.Categories.FindAsync(id);
-            if (category != null)
+            if (category == null) return RedirectToAction(nameof(Index));
+
+            // Block delete if any product still uses this category
+            bool hasProducts = await _context.Products.AnyAsync(p => p.CategoryId == id);
+            if (hasProducts)
             {
-                _context.Categories.Remove(category);
-                await _context.SaveChangesAsync();
+                ViewBag.Error = "You can't delete this category because it still has products. Move or delete those products first.";
+                return View(category);
             }
+
+            _context.Categories.Remove(category);
+            await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
 
