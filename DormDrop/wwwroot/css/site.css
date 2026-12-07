@@ -1,31 +1,868 @@
+/* =========================================================
+   DormDrop theme  (based on the group's Canva UI design)
+   File: wwwroot/css/site.css   (replaces the template file)
+   Colors and fonts taken from the Canva design:
+     - Brand orange  #D95B24  (Canva page background)
+     - Soft orange   #F78A5B  (buttons, "+" icons)
+     - Deep orange   #B93E08  (category circles, links)
+     - Light gray    #F4F4F4  (info boxes)
+     - Fonts: Poppins (headings) + DM Sans (text)
+   ========================================================= */
+
+:root {
+    --dd-orange: #D95B24;
+    --dd-orange-soft: #F78A5B;
+    --dd-orange-deep: #B93E08;
+    --dd-orange-light: #FFA250;
+    --dd-cream: #FFF5EF;
+    --dd-gray: #F4F4F4;
+    --dd-border: #ECECEC;
+    --dd-text: #1F1F1F;
+    --dd-muted: #6B6B6B;
+    --dd-radius: 18px;
+    /* Bootstrap variables (so Bootstrap parts pick up our colors) */
+    --bs-primary: #D95B24;
+    --bs-primary-rgb: 217, 91, 36;
+    --bs-link-color: #B93E08;
+    --bs-link-color-rgb: 185, 62, 8;
+    --bs-link-hover-color: #D95B24;
+    --bs-link-hover-color-rgb: 217, 91, 36;
+    --bs-body-font-family: "DM Sans", "Segoe UI", Arial, sans-serif;
+    --bs-body-color: #1F1F1F;
+}
+
 html {
-  font-size: 14px;
+    font-size: 15px;
 }
 
 @media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
+    html {
+        font-size: 16px;
+    }
 }
 
 body {
-  margin-bottom: 60px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: var(--bs-body-font-family);
+    color: var(--dd-text);
 }
 
+h1, h2, h3, h4, h5, h6, .navbar-brand, .btn, th {
+    font-family: "Poppins", "Segoe UI", Arial, sans-serif;
+}
+
+h1 {
+    font-weight: 700;
+    font-size: 1.9rem;
+    margin-bottom: .75rem;
+}
+
+h2, h3, h4 {
+    font-weight: 600;
+}
+
+hr {
+    border-top: 2px solid var(--dd-border);
+    opacity: 1;
+}
+
+a {
+    color: var(--dd-orange-deep);
+}
+
+    a:hover {
+        color: var(--dd-orange);
+    }
+
+/* ---------- App frame (PC design: white rounded window on orange) ---------- */
+body {
+    background: var(--dd-orange);
+}
+
+.dd-frame {
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+    width: calc(100% - 3rem);
+    max-width: 1320px;
+    margin: 1.5rem auto;
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 18px 40px rgba(90, 30, 5, .25);
+    padding: 0 2.5rem;
+}
+
+@media (max-width: 575.98px) {
+    .dd-frame {
+        width: calc(100% - 1rem);
+        margin: .5rem auto;
+        padding: 0 1rem;
+    }
+}
+
+/* ---------- Header / navbar ---------- */
+.dd-navbar {
+    padding: 1rem 0 .75rem;
+    border-bottom: 4px solid #E9E9E9;
+}
+
+.dd-brand {
+    display: inline-flex;
+    align-items: center;
+    font-weight: 700;
+    font-size: 1.75rem;
+    letter-spacing: -.5px;
+    color: var(--dd-orange) !important;
+}
+
+    .dd-brand .dd-brand-o {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 1.05em;
+        height: 1.05em;
+        margin: 0 1px;
+        border-radius: 50%;
+        background: var(--dd-orange);
+    }
+
+        .dd-brand .dd-brand-o svg {
+            width: .62em;
+            height: .62em;
+        }
+
+/* Icon-above-label nav links (Home / Shop / Cart / Profile style) */
+.dd-navbar .nav-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    min-width: 78px;
+    padding: .25rem .5rem !important;
+    color: #222 !important;
+    font-size: .74rem;
+    font-weight: 500;
+    border-radius: 12px;
+    transition: background .15s ease, color .15s ease;
+}
+
+    .dd-navbar .nav-link svg {
+        width: 26px;
+        height: 26px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.7;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    .dd-navbar .nav-link:hover {
+        background: var(--dd-cream);
+        color: var(--dd-orange) !important;
+    }
+
+    .dd-navbar .nav-link.active {
+        color: var(--dd-orange) !important;
+        font-weight: 700;
+    }
+
+        .dd-navbar .nav-link.active svg {
+            stroke-width: 2.1;
+        }
+
+@media (max-width: 991.98px) {
+    .dd-navbar .navbar-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding-top: .75rem;
+    }
+}
+
+/* ---------- Page area ---------- */
+.dd-main {
+    flex: 1 0 auto;
+    padding: 1.75rem 0 2rem;
+}
+
+/* Kept so older views still work; in the PC design the frame itself is the card */
+.dd-panel {
+    background: transparent;
+}
+
+/* ---------- Footer ---------- */
+.dd-footer {
+    flex-shrink: 0;
+    border-top: 1px solid var(--dd-border);
+    color: var(--dd-muted);
+    padding: .9rem 0 1rem;
+    font-size: .85rem;
+}
+
+    .dd-footer strong {
+        color: var(--dd-orange);
+    }
+
+/* ---------- Buttons (pill shaped like the Canva buttons) ---------- */
+.btn {
+    border-radius: 999px;
+    font-weight: 600;
+    padding: .5rem 1.3rem;
+}
+
+.btn-sm {
+    padding: .28rem .85rem;
+    font-size: .82rem;
+}
+
+.btn-lg {
+    padding: .75rem 2rem;
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--dd-orange-deep);
+    --bs-btn-border-color: var(--dd-orange-deep);
+    --bs-btn-color: #fff;
+    --bs-btn-hover-bg: var(--dd-orange);
+    --bs-btn-hover-border-color: var(--dd-orange);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-active-bg: #8f2f05;
+    --bs-btn-active-border-color: #8f2f05;
+    --bs-btn-disabled-bg: var(--dd-orange-deep);
+    --bs-btn-disabled-border-color: var(--dd-orange-deep);
+    --bs-btn-focus-shadow-rgb: 185, 62, 8;
+    box-shadow: 0 4px 12px rgba(185, 62, 8, .25);
+}
+
+.btn-success {
+    --bs-btn-bg: var(--dd-orange-soft);
+    --bs-btn-border-color: var(--dd-orange-soft);
+    --bs-btn-hover-bg: var(--dd-orange);
+    --bs-btn-hover-border-color: var(--dd-orange);
+    --bs-btn-active-bg: #8f2f05;
+    --bs-btn-active-border-color: #8f2f05;
+    --bs-btn-focus-shadow-rgb: 185, 62, 8;
+}
+
+.btn-secondary {
+    --bs-btn-bg: var(--dd-gray);
+    --bs-btn-border-color: var(--dd-gray);
+    --bs-btn-color: var(--dd-text);
+    --bs-btn-hover-bg: #E6E6E6;
+    --bs-btn-hover-border-color: #E6E6E6;
+    --bs-btn-hover-color: var(--dd-text);
+    --bs-btn-active-bg: #DADADA;
+    --bs-btn-active-border-color: #DADADA;
+    --bs-btn-active-color: var(--dd-text);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--dd-orange-deep);
+    --bs-btn-border-color: var(--dd-orange-soft);
+    --bs-btn-hover-bg: var(--dd-orange-soft);
+    --bs-btn-hover-border-color: var(--dd-orange-soft);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-active-bg: var(--dd-orange);
+    --bs-btn-active-border-color: var(--dd-orange);
+    --bs-btn-focus-shadow-rgb: 247, 138, 91;
+}
+
+/* Black outline pill ("I have an account", "Rate Order" in the design) */
+.btn-outline-secondary, .btn-outline-dark {
+    --bs-btn-color: #222;
+    --bs-btn-bg: #fff;
+    --bs-btn-border-color: #222;
+    --bs-btn-hover-bg: #222;
+    --bs-btn-hover-border-color: #222;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-active-bg: #000;
+    --bs-btn-active-border-color: #000;
+    border-width: 1.5px;
+}
+
+.btn-light {
+    --bs-btn-bg: #fff;
+    --bs-btn-border-color: #fff;
+    --bs-btn-color: var(--dd-orange-deep);
+    --bs-btn-hover-bg: var(--dd-cream);
+    --bs-btn-hover-border-color: var(--dd-cream);
+    --bs-btn-hover-color: var(--dd-orange-deep);
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus,
+.form-control:focus, .form-select:focus, .form-check-input:focus {
+    box-shadow: 0 0 0 .2rem rgba(247, 138, 91, .35);
+}
+
+/* ---------- Tables ---------- */
+.table {
+    --bs-table-striped-bg: #FFF8F4;
+    --bs-table-hover-bg: #FFF1E8;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid var(--dd-border);
+    border-radius: var(--dd-radius);
+    overflow: hidden;
+    margin-top: .5rem;
+}
+
+    .table > thead th {
+        background: var(--dd-gray);
+        color: #444;
+        font-size: .78rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: .04em;
+        border-bottom: 1px solid var(--dd-border);
+        padding: .85rem 1rem;
+        white-space: nowrap;
+    }
+
+    .table > tbody td {
+        padding: .8rem 1rem;
+        border-color: var(--dd-border);
+        vertical-align: middle;
+    }
+
+    .table > tbody tr:last-child td {
+        border-bottom: 0;
+    }
+
+    .table > tbody tr:hover > * {
+        --bs-table-accent-bg: var(--bs-table-hover-bg);
+    }
+
+/* Wide tables scroll sideways on small screens */
+.table-responsive {
+    border-radius: var(--dd-radius);
+}
+
+/* ---------- Forms ---------- */
+.form-label, .control-label {
+    font-weight: 600;
+    font-size: .9rem;
+    margin-bottom: .35rem;
+}
+
+.form-control, .form-select {
+    border-radius: 12px;
+    border: 1.5px solid #DCDCDC;
+    padding: .6rem .9rem;
+}
+
+    .form-control:focus, .form-select:focus {
+        border-color: var(--dd-orange-soft);
+    }
+
 .form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+    color: var(--bs-secondary-color);
+    text-align: end;
 }
 
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+    text-align: start;
 }
+
+.text-danger, .field-validation-error {
+    color: #C62828 !important;
+    font-size: .85rem;
+}
+
+.input-validation-error {
+    border-color: #E57373 !important;
+}
+
+/* ---------- Details pages (dl.row) ---------- */
+dl.row {
+    background: var(--dd-gray);
+    border-radius: var(--dd-radius);
+    padding: 1.25rem 1.5rem .5rem;
+    margin-left: 0;
+    margin-right: 0;
+}
+
+    dl.row dt {
+        color: var(--dd-muted);
+        font-weight: 600;
+        font-size: .9rem;
+    }
+
+    dl.row dd {
+        font-weight: 500;
+        margin-bottom: .8rem;
+    }
+
+/* ---------- Alerts & badges ---------- */
+.alert {
+    border-radius: 14px;
+    border: 0;
+}
+
+.badge {
+    border-radius: 999px;
+    padding: .4em .8em;
+    font-weight: 600;
+}
+
+/* Order status pills (Orders pages) */
+.status-pill {
+    display: inline-block;
+    border-radius: 999px;
+    padding: .3rem .8rem;
+    font-size: .8rem;
+    font-weight: 600;
+    white-space: nowrap;
+    background: var(--dd-gray);
+    color: #444;
+}
+
+.status-confirmed {
+    background: #FFE9DC;
+    color: var(--dd-orange-deep);
+}
+
+.status-preparing {
+    background: #FFF1C9;
+    color: #8A5A00;
+}
+
+.status-out-for-delivery {
+    background: #E2EEFF;
+    color: #1D4E9E;
+}
+
+.status-delivered {
+    background: #DDF5E3;
+    color: #1E7A3C;
+}
+
+/* ---------- Page header (title + button on one line) ---------- */
+.dd-page-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    margin-bottom: 1rem;
+}
+
+    .dd-page-head h1 {
+        margin-bottom: 0;
+    }
+
+.dd-subtitle {
+    color: var(--dd-muted);
+    margin-top: .15rem;
+}
+
+/* ---------- Gray info box (like Canva "Order #" / "Estimated Delivery") ---------- */
+.dd-box {
+    background: var(--dd-gray);
+    border-radius: var(--dd-radius);
+    padding: 1.25rem 1.5rem;
+}
+
+.dd-box-outline {
+    background: #fff;
+    border: 1.5px solid #222;
+    border-radius: var(--dd-radius);
+    padding: 1.25rem 1.5rem;
+}
+
+/* ---------- Product thumbnails ---------- */
+.dd-thumb {
+    width: 52px;
+    height: 52px;
+    object-fit: contain;
+    background: var(--dd-gray);
+    border-radius: 12px;
+    padding: 4px;
+}
+
+.dd-thumb-empty {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    background: #FFE9DC;
+    color: var(--dd-orange-deep);
+    font-family: "Poppins", sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+.dd-product-photo {
+    width: 100%;
+    max-width: 280px;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    background: var(--dd-gray);
+    border-radius: 22px;
+    padding: 1.25rem;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .08);
+}
+
+/* ---------- Home page ---------- */
+.dd-hero {
+    padding: 1rem 0 2rem;
+}
+
+.dd-chip {
+    display: inline-block;
+    background: #FFE2D1;
+    color: #7A2A05;
+    border: 1.5px solid var(--dd-orange);
+    border-radius: 999px;
+    padding: .35rem 1rem;
+    font-weight: 700;
+    font-size: .9rem;
+}
+
+.dd-hero-title {
+    font-size: clamp(2.6rem, 5.5vw, 4.4rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -1px;
+}
+
+    .dd-hero-title .dd-accent {
+        color: var(--dd-orange);
+    }
+
+.dd-hero-text {
+    max-width: 470px;
+    font-size: 1.08rem;
+    color: #222;
+}
+
+.dd-hero-img {
+    max-width: 100%;
+    max-height: 400px;
+}
+
+.dd-section-title {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin: 2rem 0 1rem;
+}
+
+    .dd-section-title h2 {
+        font-size: 1.35rem;
+        margin: 0;
+    }
+
+/* Orange strip holding the round icons (PC "Shop by Category") */
+.dd-strip {
+    border-radius: 16px;
+    border: 1px solid #F0A57E;
+    background: linear-gradient(90deg, #FF8A3D 0%, var(--dd-orange-light) 60%, #FFC089 100%);
+    padding: 1.1rem 1rem;
+}
+
+/* Round icon tiles */
+.dd-tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: .75rem;
+}
+
+.dd-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .4rem;
+    text-align: center;
+    text-decoration: none;
+    color: #fff;
+    border-radius: 14px;
+    padding: .6rem .5rem;
+    transition: transform .15s ease, background .15s ease;
+}
+
+    .dd-tile:hover {
+        color: #fff;
+        background: rgba(255, 255, 255, .15);
+        transform: translateY(-3px);
+    }
+
+.dd-tile-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--dd-orange-deep);
+}
+
+    .dd-tile-icon svg {
+        width: 30px;
+        height: 30px;
+        stroke: #fff;
+        fill: none;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+.dd-tile-name {
+    font-family: "Poppins", sans-serif;
+    font-weight: 600;
+    font-size: .9rem;
+    text-shadow: 0 1px 2px rgba(120, 40, 0, .25);
+}
+
+.dd-tile-icon {
+    box-shadow: 0 3px 8px rgba(120, 40, 0, .25);
+}
+
+/* ---------- Order tracking timeline (Order Details) ---------- */
+.dd-track {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+    .dd-track li {
+        position: relative;
+        padding: 0 0 1.4rem 2.4rem;
+    }
+
+        .dd-track li::before {
+            /* the vertical line */
+            content: "";
+            position: absolute;
+            left: 11px;
+            top: 24px;
+            bottom: 0;
+            width: 2px;
+            background: #D5D5D5;
+        }
+
+        .dd-track li:last-child::before {
+            display: none;
+        }
+
+        .dd-track li.done::before {
+            background: var(--dd-orange);
+        }
+
+    .dd-track .dd-check {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        border: 2px solid #C8C8C8;
+        background: #fff;
+        color: #C8C8C8;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: .8rem;
+        font-weight: 700;
+    }
+
+    .dd-track li.done .dd-check {
+        border-color: var(--dd-orange);
+        background: var(--dd-orange);
+        color: #fff;
+    }
+
+    .dd-track li.current .dd-step-name {
+        color: var(--dd-orange);
+    }
+
+    .dd-track .dd-step-name {
+        font-family: "Poppins", sans-serif;
+        font-weight: 600;
+        line-height: 24px;
+    }
+
+.dd-sum-row {
+    display: flex;
+    justify-content: space-between;
+    padding: .25rem 0;
+}
+
+.dd-sum-total {
+    border-top: 2px solid var(--dd-border);
+    margin-top: .4rem;
+    padding-top: .6rem;
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+/* ---------- Product cards (PC "Shop" page) ---------- */
+.dd-prod-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 1.5rem;
+}
+
+.dd-prod-card {
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border: 1px solid #E2E2E2;
+    border-radius: 18px;
+    padding: 1.1rem 1rem 1rem;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, .14);
+    text-align: center;
+}
+
+    .dd-prod-card .dd-prod-img {
+        height: 120px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: .75rem;
+    }
+
+        .dd-prod-card .dd-prod-img img {
+            max-height: 120px;
+            max-width: 100%;
+            object-fit: contain;
+        }
+
+    .dd-prod-card .dd-prod-letter {
+        width: 96px;
+        height: 96px;
+        border-radius: 50%;
+        background: #FFE9DC;
+        color: var(--dd-orange-deep);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Poppins", sans-serif;
+        font-weight: 700;
+        font-size: 2.2rem;
+    }
+
+.dd-prod-name {
+    font-family: "Poppins", sans-serif;
+    font-weight: 500;
+}
+
+.dd-prod-price {
+    font-family: "Poppins", sans-serif;
+    font-weight: 700;
+    margin: .2rem 0 .35rem;
+}
+
+.dd-prod-meta {
+    font-size: .8rem;
+    color: var(--dd-muted);
+    margin-bottom: .8rem;
+}
+
+.dd-prod-actions {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .35rem;
+}
+
+/* ---------- Order cards (PC "My Orders" page) ---------- */
+.dd-tabs {
+    display: flex;
+    gap: 0;
+    border-bottom: 0;
+    margin-bottom: 1.25rem;
+}
+
+    .dd-tabs .nav-link {
+        min-width: 200px;
+        text-align: center;
+        border: 0;
+        border-bottom: 4px solid transparent;
+        border-radius: 0;
+        color: #222;
+        font-family: "Poppins", sans-serif;
+        font-weight: 600;
+        padding: .7rem 1.5rem;
+    }
+
+        .dd-tabs .nav-link.active {
+            background: var(--dd-gray);
+            border-bottom-color: var(--dd-orange);
+            color: #222;
+        }
+
+.dd-order-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1.5rem;
+}
+
+@media (max-width: 575.98px) {
+    .dd-order-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.dd-order-card {
+    background: var(--dd-gray);
+    border-radius: 8px;
+    padding: 1.1rem 1.25rem 1.25rem;
+}
+
+    .dd-order-card h5 {
+        font-size: 1.05rem;
+        font-weight: 700;
+        margin-bottom: .2rem;
+    }
+
+    .dd-order-card .dd-order-date {
+        font-size: .82rem;
+        color: #444;
+    }
+
+    .dd-order-card .dd-order-status {
+        color: var(--dd-orange);
+        font-family: "Poppins", sans-serif;
+        font-weight: 700;
+        margin-top: .45rem;
+    }
+
+    .dd-order-card .btn {
+        width: 100%;
+        max-width: 240px;
+        font-weight: 500;
+        padding: .3rem 1rem;
+    }
+
+/* ---------- Status heading on Order Details ---------- */
+.dd-status-head {
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+    margin: .5rem 0 1.25rem;
+}
+
+    .dd-status-head .dd-status-icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 12px;
+        background: #FFE2D1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+        .dd-status-head .dd-status-icon svg {
+            width: 26px;
+            height: 26px;
+            fill: none;
+            stroke: var(--dd-orange-deep);
+            stroke-width: 1.8;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }

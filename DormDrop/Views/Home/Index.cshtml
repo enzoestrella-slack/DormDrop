@@ -1,8 +1,60 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+@{
+    ViewData["Title"] = "Home";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<!-- Hero (PC design page 1) -->
+<section class="dd-hero">
+    <div class="row align-items-center g-4">
+        <div class="col-lg-6">
+            <span class="dd-chip mb-3">Affordable grocery delivery for dorm residents</span>
+            <h1 class="dd-hero-title mt-3 mb-4">Groceries,<br />better<br /><span class="dd-accent">together.</span></h1>
+            <p class="dd-hero-text mb-0">
+                Browse affordable products, place your order, and get everything
+                dropped off right at your building.
+            </p>
+        </div>
+        <div class="col-lg-6 text-center">
+            <img src="~/images/grocery-bag.png" alt="Grocery bag" class="dd-hero-img" />
+        </div>
+    </div>
+</section>
+
+<!-- Round icons on an orange strip (PC design "Shop by Category") -->
+<div class="dd-section-title">
+    <h2>Manage DormDrop</h2>
+</div>
+
+<div class="dd-strip">
+    <div class="dd-tiles">
+        <a class="dd-tile" asp-controller="Categories" asp-action="Index">
+            <span class="dd-tile-icon">
+                <svg viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z" /><circle cx="7.5" cy="8.5" r="1.5" /></svg>
+            </span>
+            <span class="dd-tile-name">Categories</span>
+        </a>
+        <a class="dd-tile" asp-controller="Products" asp-action="Index">
+            <span class="dd-tile-icon">
+                <svg viewBox="0 0 24 24"><path d="M3 9h18l-2 11H5z" /><path d="M8 9l3-6M16 9l-3-6" /><path d="M9 13v4M15 13v4" /></svg>
+            </span>
+            <span class="dd-tile-name">Products</span>
+        </a>
+        <a class="dd-tile" asp-controller="Customers" asp-action="Index">
+            <span class="dd-tile-icon">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" /></svg>
+            </span>
+            <span class="dd-tile-name">Customers</span>
+        </a>
+        <a class="dd-tile" asp-controller="Orders" asp-action="Index">
+            <span class="dd-tile-icon">
+                <svg viewBox="0 0 24 24"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2z" /><path d="M9 7h6M9 11h6M9 15h4" /></svg>
+            </span>
+            <span class="dd-tile-name">Orders</span>
+        </a>
+        <a class="dd-tile" asp-controller="OrderItems" asp-action="Index">
+            <span class="dd-tile-icon">
+                <svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11" /><circle cx="4.5" cy="6" r="1" /><circle cx="4.5" cy="12" r="1" /><circle cx="4.5" cy="18" r="1" /></svg>
+            </span>
+            <span class="dd-tile-name">Order Items</span>
+        </a>
+    </div>
 </div>

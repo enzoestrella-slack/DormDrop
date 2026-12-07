@@ -2,42 +2,71 @@
 
 @{
     ViewData["Title"] = "Orders";
+
+    // Split orders into two tabs (PC design "Ongoing" / "History"). Delivered orders go to History.
+    var ongoing = Model.Where(o => o.OrderStatus != "Delivered").ToList();
+    var history = Model.Where(o => o.OrderStatus == "Delivered").ToList();
+
+    // One entry per tab: (html id, orders to show, message when empty)
+    var tabs = new[]
+    {
+        (Id: "tab-ongoing", Orders: ongoing, Empty: "No ongoing orders."),
+        (Id: "tab-history", Orders: history, Empty: "No delivered orders yet.")
+    };
 }
 
-<h1>Orders</h1>
-
-<p>
+<div class="dd-page-head">
+    <div>
+        <h1>Orders</h1>
+        <div class="dd-subtitle">Every order placed by DormDrop customers.</div>
+    </div>
     <a asp-action="Create" class="btn btn-primary">+ New Order</a>
-</p>
+</div>
 
-<table class="table table-striped align-middle">
-    <thead>
-        <tr>
-            <th>Order #</th>
-            <th>@Html.DisplayNameFor(m => m.OrderDate)</th>
-            <th>@Html.DisplayNameFor(m => m.CustomerId)</th>
-            <th>@Html.DisplayNameFor(m => m.OrderStatus)</th>
-            <th>@Html.DisplayNameFor(m => m.PaymentMethod)</th>
-            <th>@Html.DisplayNameFor(m => m.TotalAmount)</th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var item in Model)
-        {
-            <tr>
-                <td>@item.OrderId</td>
-                <td>@item.OrderDate.ToString("MMM d, yyyy h:mm tt")</td>
-                <td>@item.Customer?.Name</td>
-                <td><span class="badge bg-info text-dark">@item.OrderStatus</span></td>
-                <td>@item.PaymentMethod</td>
-                <td>₱@item.TotalAmount.ToString("N2")</td>
-                <td>
-                    <a asp-action="Details" asp-route-id="@item.OrderId" class="btn btn-sm btn-outline-secondary">Details / Items</a>
-                    <a asp-action="Edit" asp-route-id="@item.OrderId" class="btn btn-sm btn-outline-primary">Edit</a>
-                    <a asp-action="Delete" asp-route-id="@item.OrderId" class="btn btn-sm btn-outline-danger">Delete</a>
-                </td>
-            </tr>
-        }
-    </tbody>
-</table>
+<ul class="nav dd-tabs" role="tablist">
+    <li class="nav-item" role="presentation">
+        <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tab-ongoing" type="button" role="tab">Ongoing (@ongoing.Count)</button>
+    </li>
+    <li class="nav-item" role="presentation">
+        <button class="nav-link" data-bs-toggle="tab" data-bs-target="#tab-history" type="button" role="tab">History (@history.Count)</button>
+    </li>
+</ul>
+
+<div class="tab-content">
+    @foreach (var tab in tabs)
+    {
+        <div class="tab-pane fade @(tab.Id == "tab-ongoing" ? "show active" : "")" id="@tab.Id" role="tabpanel">
+            @if (!tab.Orders.Any())
+            {
+                <p class="text-muted">@tab.Empty</p>
+            }
+            else
+            {
+                <div class="dd-order-grid">
+                    @foreach (var item in tab.Orders)
+                    {
+                        <div class="dd-order-card">
+                            <div class="d-flex justify-content-between align-items-start gap-2">
+                                <div>
+                                    <h5>Order #@item.OrderId</h5>
+                                    <div class="dd-order-date">@item.OrderDate.ToString("MMMM d, yyyy h:mm tt")</div>
+                                </div>
+                                <div class="fw-bold">₱@item.TotalAmount.ToString("N2")</div>
+                            </div>
+                            <div class="dd-order-status">@item.OrderStatus</div>
+                            <div class="dd-order-date mb-3">
+                                @item.Customer?.Name &middot; @item.PaymentMethod<br />
+                                Delivery: @item.DeliverySchedule
+                            </div>
+                            <div class="d-flex flex-column align-items-center gap-2">
+                                <a asp-action="Details" asp-route-id="@item.OrderId" class="btn btn-sm btn-outline-primary">View Details / Items</a>
+                                <a asp-action="Edit" asp-route-id="@item.OrderId" class="btn btn-sm btn-outline-secondary">Edit Order</a>
+                                <a asp-action="Delete" asp-route-id="@item.OrderId" class="btn btn-sm btn-outline-danger">Delete</a>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    }
+</div>

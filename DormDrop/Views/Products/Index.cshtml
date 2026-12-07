@@ -4,38 +4,44 @@
     ViewData["Title"] = "Products";
 }
 
-<h1>Products</h1>
-
-<p>
+<div class="dd-page-head">
+    <div>
+        <h1>Products</h1>
+        <div class="dd-subtitle">All grocery items available in DormDrop.</div>
+    </div>
     <a asp-action="Create" class="btn btn-primary">+ Add Product</a>
-</p>
+</div>
 
-<table class="table table-striped align-middle">
-    <thead>
-        <tr>
-            <th>@Html.DisplayNameFor(m => m.Name)</th>
-            <th>@Html.DisplayNameFor(m => m.Price)</th>
-            <th>@Html.DisplayNameFor(m => m.Stock)</th>
-            <th>@Html.DisplayNameFor(m => m.CategoryId)</th>
-            <th>@Html.DisplayNameFor(m => m.ImagePath)</th>
-            <th></th>
-        </tr>
-    </thead>
-    <tbody>
+@if (!Model.Any())
+{
+    <p class="text-muted">No products yet. Click "Add Product" to create one.</p>
+}
+else
+{
+    <!-- Product cards (PC design "Popular Items") -->
+    <div class="dd-prod-grid">
         @foreach (var item in Model)
         {
-            <tr>
-                <td>@item.Name</td>
-                <td>₱@item.Price.ToString("N2")</td>
-                <td>@item.Stock</td>
-                <td>@item.Category?.Name</td>
-                <td>@item.ImagePath</td>
-                <td>
+            <div class="dd-prod-card">
+                <div class="dd-prod-img">
+                    @if (!string.IsNullOrWhiteSpace(item.ImagePath))
+                    {
+                        <img src="@Url.Content(item.ImagePath)" alt="@item.Name" />
+                    }
+                    else
+                    {
+                        <span class="dd-prod-letter">@(string.IsNullOrEmpty(item.Name) ? "?" : item.Name.Substring(0, 1).ToUpper())</span>
+                    }
+                </div>
+                <div class="dd-prod-name">@item.Name</div>
+                <div class="dd-prod-price">₱@item.Price.ToString("N2")</div>
+                <div class="dd-prod-meta">@item.Category?.Name &middot; Stock: @item.Stock</div>
+                <div class="dd-prod-actions">
                     <a asp-action="Edit" asp-route-id="@item.ProductId" class="btn btn-sm btn-outline-primary">Edit</a>
                     <a asp-action="Details" asp-route-id="@item.ProductId" class="btn btn-sm btn-outline-secondary">Details</a>
                     <a asp-action="Delete" asp-route-id="@item.ProductId" class="btn btn-sm btn-outline-danger">Delete</a>
-                </td>
-            </tr>
+                </div>
+            </div>
         }
-    </tbody>
-</table>
+    </div>
+}

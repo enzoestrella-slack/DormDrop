@@ -2,43 +2,104 @@
 
 @{
     ViewData["Title"] = "Order Details";
+
+    // Tracking steps, in order (same values as the Status dropdown)
+    var steps = new[] { "Confirmed", "Preparing", "Out for Delivery", "Delivered" };
+    var stepLabels = new[] { "Order Confirmed", "Preparing", "Out for Delivery", "Delivered" };
+    var currentStep = Array.IndexOf(steps, Model.OrderStatus);   // -1 if the status is something else
+
+    var itemsSubtotal = Model.OrderItems.Sum(i => i.UnitPrice * i.Quantity);
+    var itemCount = Model.OrderItems.Sum(i => i.Quantity);
+    var statusClass = "status-" + (Model.OrderStatus ?? "").ToLower().Replace(" ", "-");
+
+    // Heading above the timeline, like "Preparing Your Order" in the design
+    var statusTitle = Model.OrderStatus switch
+    {
+        "Confirmed" => "Order Confirmed",
+        "Preparing" => "Preparing Your Order",
+        "Out for Delivery" => "Your Order Is On The Way",
+        "Delivered" => "Order Delivered",
+        _ => Model.OrderStatus
+    };
+    var statusText = Model.OrderStatus switch
+    {
+        "Confirmed" => "We received your order!",
+        "Preparing" => "We're getting your order ready!",
+        "Out for Delivery" => "Your groceries are heading to your building.",
+        "Delivered" => "Enjoy your groceries!",
+        _ => ""
+    };
 }
 
-<h1>Order #@Model.OrderId</h1>
-<hr />
-<dl class="row">
-    <dt class="col-sm-3">Order #</dt>
-    <dd class="col-sm-9">@Model.OrderId</dd>
+<div class="dd-page-head">
+    <h1>Track Order</h1>
+    <span class="status-pill @statusClass">@Model.OrderStatus</span>
+</div>
 
-    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.CustomerId)</dt>
-    <dd class="col-sm-9">@Model.Customer?.Name</dd>
+<!-- Two gray boxes (PC design "Order #" and "Estimated Delivery") -->
+<div class="row g-4 mb-2">
+    <div class="col-md-6">
+        <div class="dd-box h-100">
+            <h5 class="mb-1">Order #@Model.OrderId</h5>
+            <div class="small">Placed on @Model.OrderDate.ToString("MMMM d, yyyy h:mm tt")</div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="dd-box h-100">
+            <h5 class="mb-1">Estimated Delivery</h5>
+            <div class="small">@Model.DeliverySchedule</div>
+        </div>
+    </div>
+</div>
 
-    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.OrderDate)</dt>
-    <dd class="col-sm-9">@Model.OrderDate.ToString("MMM d, yyyy h:mm tt")</dd>
+<div class="row g-4">
+    <!-- Left: status heading + timeline -->
+    <div class="col-lg-5">
+        <div class="dd-status-head">
+            <span class="dd-status-icon">
+                <svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4z" /><path d="M3 7l9 4 9-4M12 11v10" /></svg>
+            </span>
+            <div>
+                <h5 class="mb-0">@statusTitle</h5>
+                <div class="small">@statusText</div>
+            </div>
+        </div>
+        <ul class="dd-track">
+            @for (int i = 0; i < steps.Length; i++)
+            {
+                var css = i < currentStep ? "done" : (i == currentStep ? "done current" : "");
+                <li class="@css">
+                    <span class="dd-check">✓</span>
+                    <div class="dd-step-name">@stepLabels[i]</div>
+                </li>
+            }
+        </ul>
+    </div>
 
-    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.OrderStatus)</dt>
-    <dd class="col-sm-9">@Model.OrderStatus</dd>
+    <!-- Right: delivery information -->
+    <div class="col-lg-7">
+        <h5 class="mb-3">Delivery Information</h5>
+        <dl class="row">
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.CustomerId)</dt>
+            <dd class="col-sm-8">@Model.Customer?.Name</dd>
 
-    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.DeliveryAddress)</dt>
-    <dd class="col-sm-9">@Model.DeliveryAddress</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.DeliveryAddress)</dt>
+            <dd class="col-sm-8">@Model.DeliveryAddress</dd>
 
-    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.DeliverySchedule)</dt>
-    <dd class="col-sm-9">@Model.DeliverySchedule</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.DeliverySchedule)</dt>
+            <dd class="col-sm-8">@Model.DeliverySchedule</dd>
 
-    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.PaymentMethod)</dt>
-    <dd class="col-sm-9">@Model.PaymentMethod</dd>
+            <dt class="col-sm-4">@Html.DisplayNameFor(m => m.PaymentMethod)</dt>
+            <dd class="col-sm-8">@Model.PaymentMethod</dd>
+        </dl>
+    </div>
+</div>
 
-    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.DeliveryFee)</dt>
-    <dd class="col-sm-9">₱@Model.DeliveryFee.ToString("N2")</dd>
-
-    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.TotalAmount)</dt>
-    <dd class="col-sm-9 fw-bold">₱@Model.TotalAmount.ToString("N2")</dd>
-</dl>
-
-<h3 class="mt-4">Items</h3>
-<p>
+<!-- Items in this order -->
+<div class="dd-page-head mt-4">
+    <h3 class="mb-0">Items</h3>
     <a asp-controller="OrderItems" asp-action="Create" asp-route-orderId="@Model.OrderId" class="btn btn-success">+ Add Item</a>
-</p>
+</div>
 
 @if (!Model.OrderItems.Any())
 {
@@ -46,35 +107,49 @@
 }
 else
 {
-    <table class="table table-striped align-middle">
-        <thead>
-            <tr>
-                <th>Product</th>
-                <th>Unit Price</th>
-                <th>Quantity</th>
-                <th>Subtotal</th>
-                <th></th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var item in Model.OrderItems)
-            {
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead>
                 <tr>
-                    <td>@item.Product?.Name</td>
-                    <td>₱@item.UnitPrice.ToString("N2")</td>
-                    <td>@item.Quantity</td>
-                    <td>₱@((item.UnitPrice * item.Quantity).ToString("N2"))</td>
-                    <td>
-                        <a asp-controller="OrderItems" asp-action="Edit" asp-route-id="@item.OrderItemId" class="btn btn-sm btn-outline-primary">Edit</a>
-                        <a asp-controller="OrderItems" asp-action="Delete" asp-route-id="@item.OrderItemId" class="btn btn-sm btn-outline-danger">Remove</a>
-                    </td>
+                    <th>Product</th>
+                    <th>Unit Price</th>
+                    <th>Quantity</th>
+                    <th>Subtotal</th>
+                    <th></th>
                 </tr>
-            }
-        </tbody>
-    </table>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.OrderItems)
+                {
+                    <tr>
+                        <td class="fw-semibold">@item.Product?.Name</td>
+                        <td>₱@item.UnitPrice.ToString("N2")</td>
+                        <td>@item.Quantity</td>
+                        <td class="fw-bold">₱@((item.UnitPrice * item.Quantity).ToString("N2"))</td>
+                        <td class="text-end text-nowrap">
+                            <a asp-controller="OrderItems" asp-action="Edit" asp-route-id="@item.OrderItemId" class="btn btn-sm btn-outline-primary">Edit</a>
+                            <a asp-controller="OrderItems" asp-action="Delete" asp-route-id="@item.OrderItemId" class="btn btn-sm btn-outline-danger">Remove</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
 }
 
-<div class="mt-3">
+<!-- Order summary box (Canva "Order Summary" card) -->
+<div class="row justify-content-end mt-3">
+    <div class="col-md-6 col-lg-4">
+        <div class="dd-box-outline">
+            <h5 class="mb-3">Order Summary</h5>
+            <div class="dd-sum-row"><span>@itemCount Item(s)</span><span>₱@itemsSubtotal.ToString("N2")</span></div>
+            <div class="dd-sum-row"><span>@Html.DisplayNameFor(m => m.DeliveryFee)</span><span>₱@Model.DeliveryFee.ToString("N2")</span></div>
+            <div class="dd-sum-row dd-sum-total"><span>Total</span><span>₱@Model.TotalAmount.ToString("N2")</span></div>
+        </div>
+    </div>
+</div>
+
+<div class="mt-4">
     <a asp-action="Edit" asp-route-id="@Model.OrderId" class="btn btn-primary">Edit Order</a>
     <a asp-action="Index" class="btn btn-secondary">Back to Orders</a>
 </div>
